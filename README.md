@@ -7,10 +7,11 @@ A no-API-key YouTube workflow assistant. It builds structured prompts for ChatGP
 - Save a channel voice profile in your browser.
 - Generate, copy and download prompts.
 - Export/import your voice profile as JSON.
+- Free local Shorts Studio: create a topic-based script draft, preview it with browser text-to-speech, and render an animated vertical WebM video (720×1280) in the browser.
 - Works locally and can be deployed as a static site on Vercel.
 
 ## Important limitation
-This starter does **not** call an AI model or publish to YouTube automatically. ChatGPT/Claude Free do not provide unlimited free API access. Copy a generated prompt into your ChatGPT or Claude chat, then paste the result into your workflow. AI API integration, YouTube OAuth, analytics and publishing can be added later with explicit account authorization and any required paid quotas.
+This project does **not** call an AI model or publish to YouTube automatically. Shorts Studio uses free built-in templates to draft a script and browser canvas recording to render animated text scenes as WebM. Browser text-to-speech is preview-only and is not embedded in the exported video. It does not generate realistic AI footage or automatically upload to YouTube. ChatGPT/Claude Free do not provide unlimited free API access. Copy a generated prompt into your ChatGPT or Claude chat for AI-assisted writing.
 
 ## Run locally
 No Python package or Node dependency is needed.
