@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="A free YouTube creator workflow and prompt studio.">
+  <title>YouTube Agent — Free Prompt Studio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">▶</span><span>YouTube Agent<small>FREE PROMPT STUDIO</small></span></a>
+    <div class="top-actions"><span class="local-pill">● Local-first · No API key</span><button id="voiceBtn" class="button button-ghost">Channel voice</button></div>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow">YOUR CREATOR WORKSPACE</div>
+      <h1>Make your next video<br><span>easier to create.</span></h1>
+      <p>Plan, write and optimize your YouTube content with 11 guided workflows. Generate a prompt here, then run it in ChatGPT or Claude Free.</p>
+      <div class="hero-note"><strong>How it works:</strong> Choose a workflow → fill in your topic → generate a prompt → copy it into your AI chat.</div>
+    </section>
+    <section class="workspace">
+      <aside class="sidebar">
+        <div class="section-label">WORKFLOWS <span>11</span></div>
+        <nav id="workflowNav" aria-label="YouTube workflows"></nav>
+        <div class="sidebar-foot"><strong>Free setup</strong><p>No API key, subscription or external connection is required for this prompt builder.</p></div>
+      </aside>
+      <section class="editor">
+        <div class="editor-heading"><div><div class="eyebrow" id="workflowCategory">PLAN</div><h2 id="workflowTitle">Video ideas</h2><p id="workflowDescription"></p></div><span class="step-tag">PROMPT BUILDER</span></div>
+        <form id="promptForm">
+          <div id="fields" class="fields"></div>
+          <div class="form-actions"><button class="button button-primary" type="submit">Generate prompt <span>↗</span></button><button class="button button-ghost" id="resetBtn" type="button">Reset fields</button></div>
+        </form>
+        <section class="output-panel" id="outputPanel" hidden>
+          <div class="output-heading"><div><div class="eyebrow">READY FOR YOUR AI CHAT</div><h3>Your prompt</h3></div><div class="output-actions"><button class="button button-ghost" id="downloadBtn">Download .txt</button><button class="button button-primary" id="copyBtn">Copy prompt</button></div></div>
+          <textarea id="promptOutput" spellcheck="false" aria-label="Generated prompt"></textarea>
+          <p class="hint">Paste this into ChatGPT or Claude. The AI response is generated in that service, not inside this offline tool.</p>
+          <div class="chat-links"><a href="https://chatgpt.com/" target="_blank" rel="noopener">Open ChatGPT ↗</a><a href="https://claude.ai/" target="_blank" rel="noopener">Open Claude ↗</a></div>
+        </section>
+      </section>
+    </section>
+    <footer>Built for creators · Your channel profile stays in this browser · <span id="year"></span></footer>
+  </main>
+  <dialog id="voiceDialog">
+    <form method="dialog" class="dialog-head"><div><div class="eyebrow">PERSONALIZE YOUR OUTPUT</div><h2>Channel voice profile</h2><p>Tell the prompt builder how your channel should sound.</p></div><button class="close-button" aria-label="Close">×</button></form>
+    <form id="voiceForm" class="voice-form">
+      <label>Channel name<input name="channel" placeholder="e.g. Tech with Siva"></label>
+      <label>Who is your audience?<textarea name="audience" rows="2" placeholder="Age, interests, language, knowledge level…"></textarea></label>
+      <label>How do you speak?<textarea name="tone" rows="2" placeholder="Friendly, energetic, practical, conversational…"></textarea></label>
+      <label>Preferred language<input name="language" placeholder="English, Tamil, Telugu…"></label>
+      <label>Words or styles to avoid<textarea name="avoid" rows="2" placeholder="Clickbait, exaggerated claims, formal wording…"></textarea></label>
+      <label>Video format / typical length<input name="format" placeholder="Talking head, faceless, 8–10 minutes…"></label>
+      <label>Accuracy rules<textarea name="rules" rows="2" placeholder="Never invent facts; flag uncertainty; cite sources…"></textarea></label>
+      <div class="dialog-actions"><button type="button" id="exportVoice" class="button button-ghost">Export profile</button><label class="button button-ghost import-label">Import profile<input id="importVoice" type="file" accept="application/json" hidden></label><button class="button button-primary" type="submit">Save voice</button></div>
+      <p class="hint">Saved only in this browser using local storage. Do not enter passwords or API keys.</p>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
