@@ -28,7 +28,7 @@
           <label>Topic<input id="shortTopic" placeholder="e.g. 5 surprising facts about space"></label>
           <label>Content type<select id="shortType"><option>Any / choose automatically</option><option>Motivation</option><option>Christian / Bible</option><option>Education</option><option>Facts</option><option>Technology</option><option>Gaming</option><option>Comedy</option><option>Storytelling</option><option>History</option><option>Business</option><option>Science</option><option>Travel</option><option>Food</option><option>Fitness</option><option>News-style explainer</option></select></label>
           <div class="shorts-two"><label>Language<select id="shortLanguage"><option>English</option><option>Tamil</option><option>Telugu</option><option>Hindi</option><option>Use simple English</option></select></label><label>Duration<select id="shortDuration"><option value="30">30 seconds</option><option value="45" selected>45 seconds</option><option value="60">60 seconds</option></select></label></div>
-          <label>Style<select id="shortStyle"><option>Fast-paced and engaging</option><option>Calm and cinematic</option><option>Funny and playful</option><option>Inspirational</option><option>Explainer</option><option>Story with a twist</option></select></label>
+          <label>Video format<select id="videoFormat"><option value="auto">All styles · Auto choose</option><option value="motion">Motion graphics</option><option value="images">Photo story · uploaded images</option><option value="documentary">Faceless documentary</option><option value="gaming">Gaming-inspired</option><option value="minimal">Clean typography</option></select></label><label>Style<select id="shortStyle"><option>Fast-paced and engaging</option><option>Calm and cinematic</option><option>Funny and playful</option><option>Inspirational</option><option>Explainer</option><option>Story with a twist</option></select></label><label>Upload images (optional)<input id="visualImages" type="file" accept="image/*" multiple></label><label>Upload voiceover audio (optional)<input id="voiceAudio" type="file" accept="audio/*"></label>
           <label>Key details (optional)<textarea id="shortDetails" rows="3" placeholder="Add facts, points, a Bible passage, or details you want included."></textarea></label>
           <div class="shorts-actions"><button id="generateShort" class="button button-primary" type="button">Generate video script</button><button id="speakShort" class="button button-ghost" type="button" disabled>▶ Preview voice</button></div>
           <p id="shortStatus" class="hint" aria-live="polite">Enter a topic to get started. Script generation uses free built-in templates, not an AI API.</p>
@@ -36,12 +36,12 @@
         <div class="shorts-preview">
           <label for="shortScript">Editable narration script</label>
           <textarea id="shortScript" rows="13" placeholder="Your generated script will appear here…"></textarea>
-          <div class="shorts-actions"><button id="renderShort" class="button button-primary" type="button" disabled>Render vertical video</button><span id="renderStatus" class="hint">Export: WebM · 720 × 1280</span></div>
+          <div class="shorts-actions"><button id="renderShort" class="button button-primary" type="button" disabled>Render vertical video</button><span id="renderStatus" class="hint">Export: WebM · 720 × 1280 · 9:16</span></div>
           <video id="shortVideo" controls playsinline hidden></video>
           <a id="downloadShort" class="short-download" hidden download="youtube-short.webm">Download your Short ↗</a>
         </div>
       </div>
-      <p class="shorts-disclaimer">Free-first version: creates animated text-and-background videos locally. Browser voice is preview-only and is not embedded in the exported video. Add your own visuals/music in a video editor if desired. WebM is supported by YouTube; this tool does not upload or publish videos.</p>
+      <p class="shorts-disclaimer">Free local renderer: creates motion graphics, documentary cards, gaming layouts, typography and photo stories from images you upload. Optional uploaded audio is included. Rendering runs in this browser; no AI API or cloud rendering is used. Export is WebM (720×1280); no automatic YouTube upload.</p>
     </section>
     <section class="workspace">
       <aside class="sidebar">
