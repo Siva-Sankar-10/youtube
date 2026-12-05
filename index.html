@@ -20,6 +20,29 @@
       <p>Plan, write and optimize your YouTube content with 11 guided workflows. Generate a prompt here, then run it in ChatGPT or Claude Free.</p>
       <div class="hero-note"><strong>How it works:</strong> Choose a workflow → fill in your topic → generate a prompt → copy it into your AI chat.</div>
     </section>
+    <section class="shorts-launch"><div><div class="eyebrow">NEW · FREE LOCAL VIDEO MAKER</div><h2>Create a vertical Short</h2><p>Turn any topic into an editable scene-based video draft and render a downloadable WebM in your browser.</p></div><button id="openShorts" class="button button-primary" type="button">Open Shorts Studio ↗</button></section>
+    <section id="shortsStudio" class="shorts-studio" hidden>
+      <div class="shorts-heading"><div><div class="eyebrow">NO API · RUNS ON YOUR DEVICE</div><h2>Shorts Studio</h2><p>Draft a short for any topic, preview narration with your browser voice, then render a vertical video.</p></div><button id="closeShorts" class="button button-ghost" type="button">Back to workflows</button></div>
+      <div class="shorts-grid">
+        <div class="shorts-controls">
+          <label>Topic<input id="shortTopic" placeholder="e.g. 5 surprising facts about space"></label>
+          <label>Content type<select id="shortType"><option>Any / choose automatically</option><option>Motivation</option><option>Christian / Bible</option><option>Education</option><option>Facts</option><option>Technology</option><option>Gaming</option><option>Comedy</option><option>Storytelling</option><option>History</option><option>Business</option><option>Science</option><option>Travel</option><option>Food</option><option>Fitness</option><option>News-style explainer</option></select></label>
+          <div class="shorts-two"><label>Language<select id="shortLanguage"><option>English</option><option>Tamil</option><option>Telugu</option><option>Hindi</option><option>Use simple English</option></select></label><label>Duration<select id="shortDuration"><option value="30">30 seconds</option><option value="45" selected>45 seconds</option><option value="60">60 seconds</option></select></label></div>
+          <label>Style<select id="shortStyle"><option>Fast-paced and engaging</option><option>Calm and cinematic</option><option>Funny and playful</option><option>Inspirational</option><option>Explainer</option><option>Story with a twist</option></select></label>
+          <label>Key details (optional)<textarea id="shortDetails" rows="3" placeholder="Add facts, points, a Bible passage, or details you want included."></textarea></label>
+          <div class="shorts-actions"><button id="generateShort" class="button button-primary" type="button">Generate video script</button><button id="speakShort" class="button button-ghost" type="button" disabled>▶ Preview voice</button></div>
+          <p id="shortStatus" class="hint" aria-live="polite">Enter a topic to get started. Script generation uses free built-in templates, not an AI API.</p>
+        </div>
+        <div class="shorts-preview">
+          <label for="shortScript">Editable narration script</label>
+          <textarea id="shortScript" rows="13" placeholder="Your generated script will appear here…"></textarea>
+          <div class="shorts-actions"><button id="renderShort" class="button button-primary" type="button" disabled>Render vertical video</button><span id="renderStatus" class="hint">Export: WebM · 720 × 1280</span></div>
+          <video id="shortVideo" controls playsinline hidden></video>
+          <a id="downloadShort" class="short-download" hidden download="youtube-short.webm">Download your Short ↗</a>
+        </div>
+      </div>
+      <p class="shorts-disclaimer">Free-first version: creates animated text-and-background videos locally. Browser voice is preview-only and is not embedded in the exported video. Add your own visuals/music in a video editor if desired. WebM is supported by YouTube; this tool does not upload or publish videos.</p>
+    </section>
     <section class="workspace">
       <aside class="sidebar">
         <div class="section-label">WORKFLOWS <span>11</span></div>
