@@ -1,37 +1,26 @@
-# YouTube Agent — Free Prompt Studio
+# YouTube Agent — Free Creator Studio
 
-A no-API-key YouTube workflow assistant. It builds structured prompts for ChatGPT or Claude Free; the AI writing happens in the chat service you choose.
+A local-first YouTube planning and code-based Shorts video maker.
 
 ## Features
-- 11 YouTube workflows: ideas, hooks, scripts, titles, thumbnails, SEO descriptions, tags, Shorts, repurposing, weekly planning and analytics review.
-- Save a channel voice profile in your browser.
-- Generate, copy and download prompts.
-- Export/import your voice profile as JSON.
-- Free local Shorts Studio: create a topic-based script draft, preview it with browser text-to-speech, and render an animated vertical WebM video (720×1280) in the browser.
-- Works locally and can be deployed as a static site on Vercel.
+- 11 guided YouTube prompt workflows and a browser-stored channel voice profile.
+- Shorts Studio with editable scene-based scripts.
+- Video styles: motion graphics, photo stories, documentary cards, gaming-inspired graphics and clean typography.
+- Upload multiple images for scene backgrounds and an audio recording for voiceover/music.
+- Render vertical 720×1280 (9:16) WebM videos locally in a modern browser.
+- No paid AI API, subscription, cloud rendering or server required for local video rendering.
 
-## Important limitation
-This project does **not** call an AI model or publish to YouTube automatically. Shorts Studio uses free built-in templates to draft a script and browser canvas recording to render animated text scenes as WebM. Browser text-to-speech is preview-only and is not embedded in the exported video. It does not generate realistic AI footage or automatically upload to YouTube. ChatGPT/Claude Free do not provide unlimited free API access. Copy a generated prompt into your ChatGPT or Claude chat for AI-assisted writing.
+## Honest limitations
+Scripts use built-in templates, not an AI model, fact research or automatic translation. Review claims and translate scripts yourself. Images and audio are user-supplied; the app does not fetch copyrighted footage or generate realistic AI footage. Browser text-to-speech is preview-only; upload audio to include narration. Browser MediaRecorder exports WebM, not MP4. The app does not automatically publish to YouTube.
 
 ## Run locally
-No Python package or Node dependency is needed.
-
-1. Clone this repository.
-2. Open `index.html` in a browser, or run a local static server:
-   ```powershell
-   cd D:\YouTubeAgent
-   python -m http.server 8000
-   ```
-3. Visit http://localhost:8000
+No Node or Python packages are needed. In PowerShell run: cd D:\\YouTubeAgent then python -m http.server 8000. Open http://localhost:8000 in Chrome or Edge. Open Shorts Studio, enter a topic, generate/edit the script, choose a style, optionally add images/audio, then render. Keep the tab open; long videos and large images use more memory.
 
 ## Deploy
-Import this GitHub repository into Vercel as a static site. No build command is needed; set the output directory to the repository root if prompted.
+The planning website can be deployed as a static site on Vercel. Rendering runs in the visitor's browser; no server-side rendering is configured.
 
-## Pull updates on Windows
-```powershell
-cd D:\YouTubeAgent
-git pull origin main
-```
+## Pull updates
+cd D:\\YouTubeAgent then git pull origin main
 
 ## Privacy
-Your voice profile is stored in the browser's local storage on the device where you use the app. It is not sent to a server by this static starter. Do not enter passwords, API keys or other secrets into the voice profile.
+Voice profile and uploaded media are processed locally by the browser and are not sent to a server by this app.
